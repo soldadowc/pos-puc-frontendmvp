@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace de Arquivos</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-folder-open"></i> Workspace</h1>
+            <div id="current-path">Local: /</div>
+        </header>
+
+        <div class="actions">
+            <button onclick="showModal('folder-modal')"><i class="fas fa-folder-plus"></i> Nova Pasta</button>
+            <button onclick="showModal('file-modal')"><i class="fas fa-file-medical"></i> Novo Arquivo</button>
+        </div>
+
+        <div id="workspace-content" class="tree-view">
+            <!-- Conteúdo será carregado aqui -->
+        </div>
+    </div>
+
+    <!-- Modal Nova Pasta -->
+    <div id="folder-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('folder-modal')">&times;</span>
+            <h2>Nova Pasta</h2>
+            <input type="text" id="new-folder-name" placeholder="Nome da Pasta">
+            <button onclick="createFolder()">Criar</button>
+        </div>
+    </div>
+
+    <!-- Modal Novo Arquivo -->
+    <div id="file-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('file-modal')">&times;</span>
+            <h2>Novo Arquivo</h2>
+            <input type="text" id="new-file-name" placeholder="Nome do Arquivo">
+            <input type="url" id="new-file-url" placeholder="Link do Arquivo (URL)">
+            <select id="new-file-folder" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px; width: 100%;">
+                <option value="">Raiz</option>
+            </select>
+            <button onclick="createFile()">Adicionar</button>
+        </div>
+    </div>
+
+    <!-- Modal Mover Arquivo -->
+    <div id="move-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('move-modal')">&times;</span>
+            <h2>Mover Arquivo</h2>
+            <p id="move-file-name" style="font-weight: bold; margin-bottom: 10px;"></p>
+            <select id="move-destination" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="">Raiz</option>
+            </select>
+            <button onclick="confirmMoveFile()">Mover</button>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2>Confirmar</h2>
+            <p id="confirm-message" style="margin: 20px 0;"></p>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button onclick="cancelConfirm()" style="background-color: #95a5a6;">Cancelar</button>
+                <button onclick="proceedConfirm()" style="background-color: #e74c3c;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
